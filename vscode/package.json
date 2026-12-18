@@ -1,24 +1,46 @@
 {
   "name": "jiwa",
   "displayName": "Jiwa",
-  "description": "Run Jiwa's free desktop commands from VS Code, and open the Gemini Live setup.",
-  "version": "0.6.0",
+  "description": "Hands-free desktop assistant for Hindi, English, and Hinglish. Start Jiwa, run free commands, or connect Gemini Live.",
+  "version": "0.7.0",
   "publisher": "engineerwaseem121-dot",
   "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#101628",
+    "theme": "dark"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/engineerwaseem121-dot/jiwa"
   },
+  "bugs": {
+    "url": "https://github.com/engineerwaseem121-dot/jiwa/issues"
+  },
+  "homepage": "https://github.com/engineerwaseem121-dot/jiwa",
+  "keywords": [
+    "jiwa",
+    "voice",
+    "hindi",
+    "hinglish",
+    "gemini",
+    "desktop",
+    "assistant"
+  ],
+  "categories": ["Other"],
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Other"],
   "main": "./extension.js",
   "contributes": {
     "commands": [
       {
         "command": "jiwa.start",
-        "title": "Jiwa: Start"
+        "title": "Jiwa: Start",
+        "icon": {
+          "light": "media/activity.svg",
+          "dark": "media/activity.svg"
+        }
       },
       {
         "command": "jiwa.free",
@@ -29,13 +51,32 @@
         "title": "Jiwa: How to use it for free"
       }
     ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "jiwa",
+          "title": "Jiwa",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "jiwa": [
+        {
+          "type": "webview",
+          "id": "jiwa.home",
+          "name": "Jiwa",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
     "configuration": {
       "title": "Jiwa",
       "properties": {
         "jiwa.appPath": {
           "type": "string",
           "default": "",
-          "description": "Path to Jiwa.exe, or to the jiwa folder that contains package.json. Leave empty to search this workspace and the usual install locations."
+          "markdownDescription": "Path to `Jiwa.exe`, or to the folder that contains Jiwa's `package.json`. Leave empty to search this workspace and the usual install locations."
         }
       }
     }

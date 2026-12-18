@@ -144,8 +144,74 @@ function showGuide() {
   );
 }
 
+function homeHtml(webview, logo) {
+  const nonce = Math.random().toString(36).slice(2);
+  const csp = webview.cspSource;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src ${csp} https:; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}';" />
+<style nonce="${nonce}">
+  body { font-family: var(--vscode-font-family); color: var(--vscode-foreground); background: transparent; padding: 16px 16px 24px; }
+  .mark { width: 72px; height: 72px; border-radius: 16px; }
+  h1 { font-size: 22px; font-weight: 650; margin: 12px 0 4px; }
+  .tag { margin: 0 0 16px; opacity: 0.85; line-height: 1.45; }
+  button { display: block; width: 100%; text-align: left; margin: 0 0 8px; padding: 10px 12px; border: 0; border-radius: 8px; color: var(--vscode-button-foreground); background: var(--vscode-button-background); cursor: pointer; font: inherit; }
+  button.quiet { color: var(--vscode-button-secondaryForeground); background: var(--vscode-button-secondaryBackground); }
+  button strong { display: block; }
+  button span { display: block; margin-top: 2px; opacity: 0.8; font-size: 12px; }
+  h2 { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; margin: 18px 0 8px; opacity: 0.7; }
+  ul { margin: 0; padding-left: 18px; line-height: 1.55; }
+</style>
+</head>
+<body>
+  <img class="mark" src="${logo}" alt="Jiwa logo" />
+  <h1>Jiwa</h1>
+  <p class="tag">Hands-free control in Hindi, English, and Hinglish. Free commands stay on this PC. Gemini Live is the voice model when you add a Google key.</p>
+  <button id="start"><strong>Start Jiwa</strong><span>Open the desktop app and the setup wizard.</span></button>
+  <button id="free" class="quiet"><strong>Run a free command</strong><span>No API key. Nothing is sent to an AI.</span></button>
+  <button id="guide" class="quiet"><strong>How to use it for free</strong><span>Decide later, or paste a Gemini Live key.</span></button>
+  <h2>Free commands</h2>
+  <ul>
+    <li>label Hello</li>
+    <li>open downloads</li>
+    <li>open notepad</li>
+    <li>open code</li>
+    <li>show desktop</li>
+    <li>minimize window</li>
+    <li>scroll down</li>
+  </ul>
+  <script nonce="${nonce}">
+    const vscode = acquireVsCodeApi();
+    const send = (command) => vscode.postMessage({ command });
+    document.getElementById("start").onclick = () => send("jiwa.start");
+    document.getElementById("free").onclick = () => send("jiwa.free");
+    document.getElementById("guide").onclick = () => send("jiwa.guide");
+  </script>
+</body>
+</html>`;
+}
+
 function activate(context) {
+  const home = {
+    resolveWebviewView(view) {
+      view.webview.options = {
+        enableScripts: true,
+        localResourceRoots: [context.extensionUri],
+      };
+      const logo = view.webview.asWebviewUri(
+        vscode.Uri.joinPath(context.extensionUri, "media", "logo.png"),
+      );
+      view.webview.html = homeHtml(view.webview, logo);
+      view.webview.onDidReceiveMessage((message) => {
+        if (message && message.command)
+          vscode.commands.executeCommand(message.command);
+      });
+    },
+  };
   context.subscriptions.push(
+    vscode.window.registerWebviewViewProvider("jiwa.home", home),
     vscode.commands.registerCommand("jiwa.start", startJiwa),
     vscode.commands.registerCommand("jiwa.free", runFree),
     vscode.commands.registerCommand("jiwa.guide", showGuide),

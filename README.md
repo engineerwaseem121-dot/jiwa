@@ -76,7 +76,7 @@ You do not need a paid plan. A Cursor subscription is not an API key for Jiwa.
 | **Free on this PC** | **Keep it on this PC** | One 1.9 GB download. After that, screen help stays on the computer. |
 | **Gemini Live** | **Use an API key**, marked **Best: Gemini Live** | Paste a [Google AI Studio](https://aistudio.google.com/apikey) key. Leave the suggested model on **Gemini 4 Live**. Google's free plan may use what you send to improve its products. |
 
-From VS Code, install `vscode/jiwa-0.6.0.vsix` from the [release](https://github.com/engineerwaseem121-dot/jiwa/releases/latest) (**Extensions: Install from VSIX…**). Then run **Jiwa: Run a free command**. The command goes only to Jiwa on this PC.
+From VS Code, install [jiwa-0.7.0.vsix](https://github.com/engineerwaseem121-dot/jiwa/releases/latest) (**Extensions: Install from VSIX…**). The Jiwa icon appears in the activity bar. Then run **Jiwa: Run a free command**. The command goes only to Jiwa on this PC.
 
 ### 4. Talk to Jiwa
 
