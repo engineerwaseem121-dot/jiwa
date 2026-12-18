@@ -15,6 +15,14 @@ On **Choose your AI**, click **Decide later**. Then press **Ctrl + Space** and t
 | `show desktop` | Shows the desktop (Win+D) |
 | `minimize window` | Minimizes the front window |
 | `scroll down` | Scrolls the front window |
+| `close the tab` | Closes the current tab |
+| `refresh` | Reloads the page |
+| `undo` / `save` / `paste` | The usual editing keys |
+| `tab band karo` | Same as close the tab, in Hinglish |
+| `code kholo` | Opens Visual Studio Code |
+| `next desktop` | Switches to the next desktop |
+| `minimize all windows` | Minimizes every window |
+| `agli desktop` | Next desktop, in Hinglish |
 
 Nothing is sent to an AI. In VS Code, run **Jiwa: Run a free command**. That talks only to Jiwa on this computer.
 

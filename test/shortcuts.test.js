@@ -345,6 +345,33 @@ test("free desktop commands need no AI key", () => {
     action: "open",
     text: "downloads",
   });
+  for (const [input, text] of [
+    ["close the tab", "primary+w"],
+    ["refresh the page", "primary+r"],
+    ["undo", "primary+z"],
+    ["redo", "primary+y"],
+    ["save", "primary+s"],
+    ["paste", "primary+v"],
+    ["cut", "primary+x"],
+    ["copy", "primary+c"],
+    ["new window", "primary+n"],
+    ["lock screen", "meta+l"],
+    ["snap left", "meta+left"],
+    ["show task view", "meta+tab"],
+    ["minimize all windows", "meta+m"],
+    ["next desktop", "ctrl+meta+right"],
+    ["previous desktop", "ctrl+meta+left"],
+  ]) {
+    const step = local(input, "en", "win32");
+    assert.deepEqual(step, { action: "press", text }, input);
+    validate([step]);
+  }
+  assert.deepEqual(local("redo", "en", "darwin"), {
+    action: "press",
+    text: "primary+shift+z",
+  });
+  assert.equal(local("snap left", "en", "darwin"), undefined);
+  assert.equal(local("close the tab and delete it", "en", "win32"), undefined);
 });
 test("exact shortcuts accept whitespace after sentence-final punctuation", () => {
   const commands = new LocalCommands();

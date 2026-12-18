@@ -19,12 +19,34 @@ function translateCommand(s) {
     "नीचे करो": "scroll down",
     "ऊपर करो": "scroll up",
     "naya tab": "new tab",
+    "tab band karo": "close tab",
+    "tab bandh karo": "close tab",
+    "refresh karo": "refresh",
+    "page refresh karo": "refresh",
+    "undo karo": "undo",
+    "save karo": "save",
+    "paste karo": "paste",
+    "copy karo": "copy",
+    "desktop dikhao": "show desktop",
+    "minimize karo": "minimize window",
+    "chhota karo": "minimize window",
+    "bada karo": "maximize window",
+    "maximize karo": "maximize window",
+    "wapas jao": "go back",
+    "peeche jao": "go back",
+    "aage jao": "go forward",
+    "naya window": "new window",
+    "nayi window": "new window",
+    "screen lock karo": "lock screen",
+    "saari windows chhoti karo": "minimize all windows",
+    "agli desktop": "next desktop",
+    "pichli desktop": "previous desktop",
   };
   const clean = raw.toLowerCase().replace(/[.!?]+$/, "");
   if (Object.hasOwn(exact, clean)) return exact[clean];
   return raw
     .replace(
-      /^(?:ab |phir )?(notepad|chrome|calculator|settings|कैलकुलेटर) (?:ko )?(kholo|khol do|open karo|open kar do|खोलो|खोल दो)[.!?]?$/i,
+      /^(?:ab |phir )?(notepad|chrome|calculator|settings|edge|word|excel|teams|whatsapp|spotify|slack|downloads|files|code|vscode|कैलकुलेटर) (?:ko )?(kholo|khol do|open karo|open kar do|खोलो|खोल दो)[.!?]?$/i,
       "open $1",
     )
     .replace(/^open कैलकुलेटर$/, "open calculator")

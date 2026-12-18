@@ -75,6 +75,8 @@ const { checkKey, inspectServer } = require("./connections");
 const { trouble, unanswered, unsure } = require("./trouble");
 const { serviceName, isLive } = require("./ai");
 const { Hotkey, labels } = require("./hotkey");
+const { WindowsHotkey } =
+  process.platform === "win32" ? require("./win-hotkey") : {};
 const { useConnectorFolder, installConnector } = require("./connector");
 const codex = require("./codex");
 const { OnDevice } = require("./on-device");
@@ -187,6 +189,7 @@ let bar,
   presence,
   setup,
   hotkey,
+  winKeys,
   onDevice,
   live,
   voice = false,
@@ -967,7 +970,9 @@ async function show() {
       previous = target;
     } else previous = driver.active?.();
   }
+  if (bar.isMinimized()) bar.restore();
   bar.show();
+  bar.moveTop();
   bar.focus();
   ui("focus");
   if (waylandOnly && previous?.error) problem(previous.error.message);
@@ -2387,10 +2392,14 @@ else
         stop();
         bar.hide();
       } else {
+        // A paused banner is not a place to type the next command.
+        if (!busy && !voice) ui("reset");
         open();
       }
     };
-    hotkey = new Hotkey(globalShortcut, toggle);
+    // On Windows, Ctrl+Space is taken by the text service unless we see it first.
+    winKeys = process.platform === "win32" ? new WindowsHotkey(globalShortcut) : null;
+    hotkey = new Hotkey(winKeys || globalShortcut, toggle);
     // GNOME and the Wayland-only mode set their shortcut in the desktop.
     if (!driver.gnome && !waylandOnly)
       hotkey.start(config.shortcut).then((value) => {
@@ -2463,5 +2472,6 @@ app.on("will-quit", () => {
   cleanup();
   bridge?.close();
   bridge = null;
+  winKeys?.close();
   globalShortcut.unregisterAll();
 });

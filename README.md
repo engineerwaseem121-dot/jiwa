@@ -72,7 +72,7 @@ You do not need a paid plan. A Cursor subscription is not an API key for Jiwa.
 
 | Way | Wizard choice | What you get |
 | --- | --- | --- |
-| **Free commands** | **Decide later** | No key and no download. Press **Ctrl + Space** and type `label Hello`, `open downloads`, `open notepad`, `open code`, `show desktop`, `minimize window`, or `scroll down`. |
+| **Free commands** | **Decide later** | No key and no download. These run on this PC immediately, with no AI wait. Press **Ctrl + Space** and type `label Hello`, `open downloads`, `open notepad`, `open code`, `show desktop`, `minimize window`, `close the tab`, `refresh`, `undo`, `save`, `paste`, `next desktop`, `minimize all windows`, or `scroll down`. Hinglish works too: `tab band karo`, `refresh karo`, `code kholo`, `agli desktop`. |
 | **Free on this PC** | **Keep it on this PC** | One 1.9 GB download. After that, screen help stays on the computer. |
 | **Gemini Live** | **Use an API key**, marked **Best: Gemini Live** | Paste a [Google AI Studio](https://aistudio.google.com/apikey) key. Leave the suggested model on **Gemini 4 Live**. Google's free plan may use what you send to improve its products. |
 

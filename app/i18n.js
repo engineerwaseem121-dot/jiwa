@@ -437,8 +437,6 @@ const korean = {
   "API key": "API 키",
   "OpenAI, Google, OpenRouter, Vercel and more":
     "OpenAI, Google, OpenRouter, Vercel 등",
-  "OpenAI, Google, OpenRouter, Vercel and more.":
-    "OpenAI, Google, OpenRouter, Vercel 등을 지원합니다.",
   "Your own server": "직접 운영하는 서버",
   "On your network or online": "내부 네트워크 또는 온라인",
   "Your current AI stays connected until the new one works.":
@@ -551,7 +549,6 @@ const korean = {
   "Use ChatGPT": "ChatGPT 사용",
   "Sign in with the account you have. Requests count toward your plan.":
     "기존 계정으로 로그인하세요. 요청은 요금제 사용량에 포함됩니다.",
-  "Best for most people": "대부분의 사용자에게 추천",
   "Keep it on {computer}": "{computer}에서만 사용",
   "Use an API key": "API 키 사용",
   "Connect your own server": "내 서버 연결",
@@ -709,6 +706,9 @@ const korean = {
     "Gemini Live 서버 인증서를 확인할 수 없습니다. 기기의 날짜와 시간을 확인하거나 네트워크 관리자에게 문의하세요.",
   "Gemini Live connection failed. Try again.":
     "Gemini Live 연결에 실패했습니다. 다시 시도하세요.",
+  "Paste a Google AI Studio key. Jiwa suggests Gemini Live.":
+    "Google AI Studio 키를 붙여넣으세요. Jiwa가 Gemini Live를 권장합니다.",
+  "Best: Gemini Live": "추천: Gemini Live",
   "{provider} timed out. Try again.":
     "{provider} 응답 시간이 초과되었습니다. 다시 시도하세요.",
   "The response from {provider} ended early. Check your connection.":
@@ -1144,8 +1144,6 @@ const simplifiedChinese = {
   "API key": "API 密钥",
   "OpenAI, Google, OpenRouter, Vercel and more":
     "OpenAI、Google、OpenRouter、Vercel 等",
-  "OpenAI, Google, OpenRouter, Vercel and more.":
-    "支持 OpenAI、Google、OpenRouter、Vercel 等。",
   "Your own server": "你自己的服务器",
   "On your network or online": "在你的网络中或在线",
   "Your current AI stays connected until the new one works.":
@@ -1255,7 +1253,6 @@ const simplifiedChinese = {
   "Use ChatGPT": "使用 ChatGPT",
   "Sign in with the account you have. Requests count toward your plan.":
     "使用你现有的账户登录。请求会计入你的套餐。",
-  "Best for most people": "适合大多数人",
   "Keep it on {computer}": "保留在{computer}上",
   "Use an API key": "使用 API 密钥",
   "Connect your own server": "连接你自己的服务器",
@@ -1400,6 +1397,9 @@ const simplifiedChinese = {
     "无法验证 Gemini Live 服务器证书。请检查设备的日期和时间，或联系网络管理员。",
   "Gemini Live connection failed. Try again.":
     "连接 Gemini Live 失败。请重试。",
+  "Paste a Google AI Studio key. Jiwa suggests Gemini Live.":
+    "粘贴 Google AI Studio 密钥。Jiwa 建议使用 Gemini Live。",
+  "Best: Gemini Live": "推荐：Gemini Live",
   "{provider} timed out. Try again.": "{provider} 响应超时。请重试。",
   "The response from {provider} ended early. Check your connection.":
     "{provider} 的回复中断了。请检查网络连接。",
@@ -1901,8 +1901,6 @@ const traditionalChinese = {
   "API key": "API 金鑰",
   "OpenAI, Google, OpenRouter, Vercel and more":
     "OpenAI、Google、OpenRouter、Vercel 等",
-  "OpenAI, Google, OpenRouter, Vercel and more.":
-    "支援 OpenAI、Google、OpenRouter、Vercel 等。",
   "Your own server": "你自己的伺服器",
   "On your network or online": "在你的網路中或線上",
   "Your current AI stays connected until the new one works.":
@@ -2013,7 +2011,6 @@ const traditionalChinese = {
   "Use ChatGPT": "使用 ChatGPT",
   "Sign in with the account you have. Requests count toward your plan.":
     "使用你現有的帳號登入。請求會計入你的方案。",
-  "Best for most people": "適合大多數人",
   "Keep it on {computer}": "保留在{computer}上",
   "Use an API key": "使用 API 金鑰",
   "Connect your own server": "連接你自己的伺服器",
@@ -2158,6 +2155,9 @@ const traditionalChinese = {
     "無法驗證 Gemini Live 伺服器憑證。請檢查裝置的日期和時間，或聯絡網路管理員。",
   "Gemini Live connection failed. Try again.":
     "連線至 Gemini Live 失敗。請重試。",
+  "Paste a Google AI Studio key. Jiwa suggests Gemini Live.":
+    "貼上 Google AI Studio 金鑰。Jiwa 建議使用 Gemini Live。",
+  "Best: Gemini Live": "建議：Gemini Live",
   "{provider} timed out. Try again.": "{provider} 回應逾時。請重試。",
   "The response from {provider} ended early. Check your connection.":
     "{provider} 的回覆中斷了。請檢查網路連線。",

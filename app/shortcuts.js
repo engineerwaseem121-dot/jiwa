@@ -43,6 +43,33 @@ const navigation = {
   "select previous word": ["alt+shift+left", "ctrl+shift+left"],
   "select next word": ["alt+shift+right", "ctrl+shift+right"],
 };
+// [mac, windows/linux]. Null means that desktop has no matching key.
+const fast = {
+  "close tab": ["primary+w", "primary+w"],
+  "close the tab": ["primary+w", "primary+w"],
+  refresh: ["primary+r", "primary+r"],
+  reload: ["primary+r", "primary+r"],
+  "reload the page": ["primary+r", "primary+r"],
+  "refresh the page": ["primary+r", "primary+r"],
+  undo: ["primary+z", "primary+z"],
+  redo: ["primary+shift+z", "primary+y"],
+  save: ["primary+s", "primary+s"],
+  paste: ["primary+v", "primary+v"],
+  cut: ["primary+x", "primary+x"],
+  copy: ["primary+c", "primary+c"],
+  "new window": ["primary+n", "primary+n"],
+  "open a new window": ["primary+n", "primary+n"],
+  "lock screen": ["ctrl+primary+q", "meta+l"],
+  "lock the computer": ["ctrl+primary+q", "meta+l"],
+  "snap left": [null, "meta+left"],
+  "snap right": [null, "meta+right"],
+  "task view": ["ctrl+up", "meta+tab"],
+  "show task view": ["ctrl+up", "meta+tab"],
+  "minimize all": ["alt+primary+m", "meta+m"],
+  "minimize all windows": ["alt+primary+m", "meta+m"],
+  "next desktop": ["ctrl+right", "ctrl+meta+right"],
+  "previous desktop": ["ctrl+left", "ctrl+meta+left"],
+};
 const press = (text) => ({ action: "press", text });
 function shortcut(text, platform) {
   if (Object.hasOwn(navigation, text))
@@ -76,6 +103,11 @@ function shortcut(text, platform) {
     };
   if (/^(?:take a |copy a )?screenshot$/.test(text))
     return { action: "copy_region", x: 0, y: 0, w: 1000, h: 1000 };
+  if (Object.hasOwn(fast, text)) {
+    const chord = fast[text][platform === "darwin" ? 0 : 1];
+    if (chord) return press(chord);
+    return;
+  }
   // Same desktop keys Skydive-style agents use, with no model and no API key.
   if (text === "show desktop" || text === "show the desktop")
     return press("meta+d");

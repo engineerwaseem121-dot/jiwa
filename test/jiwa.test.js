@@ -26,6 +26,15 @@ test("Hinglish and Hindi shortcuts", () => {
     ["Jiwa, likho Hello", "type", "Hello"],
     ["लिखो नमस्ते", "type", "नमस्ते"],
     ["agla tab", "press", "ctrl+tab"],
+    ["tab band karo", "press", "primary+w"],
+    ["refresh karo", "press", "primary+r"],
+    ["save karo", "press", "primary+s"],
+    ["desktop dikhao", "press", "meta+d"],
+    ["code kholo", "open", "vscode"],
+    ["edge kholo", "open", "edge"],
+    ["downloads kholo", "open", "downloads"],
+    ["agli desktop", "press", "ctrl+meta+right"],
+    ["saari windows chhoti karo", "press", "meta+m"],
   ]) {
     const v = local(phrase);
     assert.equal(v.action, action);
