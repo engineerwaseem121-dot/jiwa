@@ -317,13 +317,20 @@ const screens = {
         null,
         way(
           "big",
+          "key",
+          tr("Use an API key"),
+          tr("Paste a Google AI Studio key. Jiwa suggests Gemini Live."),
+          "key",
+          tr("Best: Gemini Live"),
+        ),
+        way(
+          "",
           "chat",
           tr("Use ChatGPT"),
           tr(
             "Sign in with the account you have. Requests count toward your plan.",
           ),
           "chatgpt",
-          tr("Best for most people"),
         ),
         way(
           "",
@@ -331,13 +338,6 @@ const screens = {
           tr("Keep it on {computer}", { computer: here() }),
           tr("Private and free. One 1.9 GB download."),
           "local",
-        ),
-        way(
-          "",
-          "key",
-          tr("Use an API key"),
-          tr("OpenAI, Google, OpenRouter, Vercel and more."),
-          "key",
         ),
         way(
           "",

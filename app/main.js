@@ -481,7 +481,6 @@ let updateProgress = "";
 // Name GitHub before the first daily check. The bar shows this only when it
 // has nothing else to say, so it comes back until someone answers.
 function tellAboutUpdates() {
-  if (hub) return;
   if (waylandOnly || !config.onboarded || setup?.active) return;
   if (!updates.shouldTell(config.automaticUpdates)) return;
   ui("offer", {
@@ -509,7 +508,7 @@ function change(name, value) {
   if (name === "autoListen" && value && config.voice === false)
     throw Error("Turn on Voice first.");
   write(next);
-  if (name === "automaticUpdates" && !hub) updates.schedule(value);
+  if (name === "automaticUpdates") updates.schedule(value);
   if (name === "show") applyPresence();
   // These shape a session, so the next request starts a new one.
   if (
@@ -655,6 +654,7 @@ handle("setup", async (action, value) => {
     refreshSettings();
     // They’ve read enough for now. Mention update checks next time.
     updates.later = true;
+    startHub();
     return show();
   }
 });
@@ -864,6 +864,44 @@ function position(size) {
     bar.setBounds(next);
   // macOS draws the shadow from the shape of the window's contents.
   if (mac) bar.invalidateShadow();
+}
+// The Jiwa dashboard sits beside the floating bar. First launch uses setup.
+function startHub() {
+  if (waylandOnly || hub) return hub;
+  hub = jiwa.start({
+    stop,
+    state: () => ({
+      configured: configured(),
+      provider: configured() ? provider() : "local",
+      model: configured()
+        ? modelSettings(config, providerEnv)[provider()] || chosen
+        : "",
+      direct: configured() && hearsDirectly() && config.voice !== false,
+      active: !!(busy || voice || reviewing()),
+      voice: !!voice,
+      review: reviewMode(),
+      shortcut: shortcut ? labels(shortcut).join(" + ") : "",
+    }),
+    panel: async (page) => {
+      if (["key", "server"].includes(page)) {
+        bar.hide();
+        setup.open(page);
+        return;
+      }
+      await show();
+      ui("open", page === "ai" && !configured() ? "switch" : page);
+    },
+    dispatch: async (op, text) => {
+      await show();
+      ui("prepare");
+      if (op === "voice") ui("listen");
+      else if (op === "send") {
+        request = text;
+        await run(text);
+      }
+    },
+  });
+  return hub;
 }
 // The icon, the shortcut and a second launch all lead here.
 function open() {
@@ -2270,14 +2308,6 @@ else
     useConnectorFolder(path.join(app.getPath("userData"), "connector"));
     // Voice works with every model here. Keep the choice of anyone who made one.
     if (whisper) config = { localVoice: true, ...config };
-    if (!waylandOnly)
-      config = {
-        slow: true,
-        ...config,
-        onboarded: true,
-        reviewMode: config.reviewMode || "all",
-        automaticUpdates: false,
-      };
     session.defaultSession.setDisplayMediaRequestHandler(
       async (req, callback) => {
         if (waylandOnly || req.frame !== bar.webContents.mainFrame)
@@ -2368,7 +2398,7 @@ else
       });
     presence = new Presence({ state: presenceState, choose, open: show, tr });
     applyPresence();
-    updates.later = true;
+    if (!waylandOnly) updates.schedule(config.automaticUpdates);
     // macOS activates the app on its first launch. That must not reveal a
     // login start; a later Dock click still opens the bar.
     app.on("activate", (_, visible) => {
@@ -2385,7 +2415,7 @@ else
         !argv.includes(LOGIN_FLAG) &&
         Boolean(data?.waylandOnly) === waylandOnly
       )
-        hub ? hub.show() : open();
+        open();
     });
     function displayChanged() {
       if (bar.isDestroyed()) return;
@@ -2400,44 +2430,12 @@ else
     bar.once("ready-to-show", () => {
       barReady = true;
       if (startedAtLogin) return;
-      if (!waylandOnly) {
-        hub = jiwa.start({
-          stop,
-          state: () => ({
-            configured: configured(),
-            provider: configured() ? provider() : "local",
-            model: configured()
-              ? modelSettings(config, providerEnv)[provider()] || chosen
-              : "",
-            direct: configured() && hearsDirectly() && config.voice !== false,
-            active: !!(busy || voice || reviewing()),
-            voice: !!voice,
-            review: reviewMode(),
-            shortcut: shortcut ? labels(shortcut).join(" + ") : "",
-          }),
-          panel: async (page) => {
-            if (["key", "server"].includes(page)) {
-              bar.hide();
-              setup.open(page);
-              return;
-            }
-            await show();
-            ui("open", page === "ai" && !configured() ? "switch" : page);
-          },
-          dispatch: async (op, text) => {
-            await show();
-            ui("prepare");
-            if (op === "voice") ui("listen");
-            else if (op === "send") {
-              request = text;
-              await run(text);
-            }
-          },
-        });
-        return;
-      }
       if (!waylandOnly && !config.onboarded)
         return setup.open(config.setupStep || "welcome");
+      if (!waylandOnly) {
+        startHub();
+        return;
+      }
       if (process.argv.includes("--settings") && !waylandOnly)
         return choose("settings");
       visibility.showOnReady(show, voice);

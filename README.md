@@ -38,12 +38,38 @@ The Windows build is unsigned and the Mac build is not notarized. Check the sour
 - 🙌 **No popups to click.** In hands-free mode Jiwa doesn't stop to ask for approval. Press **Esc** or the **Stop** button at any time.
 - 🧩 **Floating bar.** Press **Ctrl + Space** (Windows) to type a command from anywhere.
 
-## Getting started
+## Set up on Windows
 
-1. **Install** Jiwa from the links above and open it.
-2. **Connect an AI.** Go to **Connections → Add API key**. Jiwa works best with **Gemini Live**: get a key from [Google AI Studio](https://aistudio.google.com/apikey), paste it in and choose a Live model. OpenAI, OpenRouter and other providers work too.
-3. **Turn on "Hey Jiwa"** (Windows). Open **Voice**, choose **Start AI voice after wake** and click **Enable "Hey Jiwa"**.
-4. **Talk.** Say *"Hey Jiwa"*, wait for the chime, then for example:
+This copy is meant to be run from source. You need [Node.js 22.13+](https://nodejs.org) and Git. The first launch opens a setup wizard. The recommended AI is **Gemini Live**.
+
+### 1. Get the code and install it
+
+```powershell
+git clone https://github.com/engineerwaseem121-dot/jiwa.git
+cd jiwa
+npm ci
+npm start
+```
+
+`npm start` opens Jiwa. Leave that window running.
+
+### 2. Walk through the wizard
+
+1. On **Your computer, by voice**, click **Set up Jiwa**.
+2. On the microphone screen, click **Turn on microphone**, or **Continue without voice** if Windows reports that `whisper-server` is not running. You can still type, and Gemini Live can hear you after the key is connected.
+3. On **Choose your AI**, click **Use an API key**. It is marked **Best: Gemini Live**.
+4. Create a key at [Google AI Studio](https://aistudio.google.com/apikey). Copy it. Do not commit it or paste it into this repository.
+5. Paste the key into **Paste your API key**. Jiwa labels it **Google** and suggests **Gemini 4 Live**. Leave that model selected. **Gemini 3.8 Live** is the other live model if you want the earlier one. Do not switch to **Gemini 4 Neon** if you want live voice.
+6. Click **Continue**.
+7. Set the shortcut (Ctrl + Space opens the floating bar).
+8. Try the short practice, then click **Start using Jiwa**.
+
+The key stays on this PC, encrypted by Windows. It is sent only to Google while a session is running.
+
+### 3. Talk to Jiwa
+
+1. Open **Voice**, choose **Start AI voice after wake**, and click **Enable "Hey Jiwa"**.
+2. Say *"Hey Jiwa"*, wait for the chime, then for example:
    - *"YouTube kholo aur Arijit Singh ke songs chalao"*
    - *"Notepad kholo aur likho: kal meeting 10 baje hai"*
    - *"Is page ko neeche scroll karo"*
@@ -76,7 +102,7 @@ The Windows build is unsigned and the Mac build is not notarized. Check the sour
 You need [Node.js 22.13+](https://nodejs.org) and Git.
 
 ```bash
-git clone https://github.com/AryaBandhu/jiwa.git
+git clone https://github.com/engineerwaseem121-dot/jiwa.git
 cd jiwa
 npm ci
 npm start            # run Jiwa in development

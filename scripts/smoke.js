@@ -1066,10 +1066,12 @@ app
       console.log("Revoked access shows in Settings");
     }
     // The bar and its settings follow the language of the computer.
+    const branded = (locale) =>
+      translate(locale, "Ask Opensky…").replaceAll("Opensky", "Jiwa");
     for (const [locale, ask, language] of [
-      ["ko-KR", "Opensky에 요청하세요…", "ko"],
-      ["zh-Hans", translate("zh-Hans", "Ask Opensky…"), "zh-Hans"],
-      ["zh-Hant", translate("zh-Hant", "Ask Opensky…"), "zh-Hant"],
+      ["ko-KR", branded("ko"), "ko"],
+      ["zh-Hans", branded("zh-Hans"), "zh-Hans"],
+      ["zh-Hant", branded("zh-Hant"), "zh-Hant"],
     ]) {
       await run(
         `setUiLanguage("${locale}"); prefs.locale = "${locale}"; applyPrefs(prefs)`,
