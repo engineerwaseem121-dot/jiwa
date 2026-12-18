@@ -1,0 +1,43 @@
+{
+  "name": "jiwa",
+  "displayName": "Jiwa",
+  "description": "Run Jiwa's free desktop commands from VS Code, and open the Gemini Live setup.",
+  "version": "0.6.0",
+  "publisher": "engineerwaseem121-dot",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/engineerwaseem121-dot/jiwa"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "jiwa.start",
+        "title": "Jiwa: Start"
+      },
+      {
+        "command": "jiwa.free",
+        "title": "Jiwa: Run a free command"
+      },
+      {
+        "command": "jiwa.guide",
+        "title": "Jiwa: How to use it for free"
+      }
+    ],
+    "configuration": {
+      "title": "Jiwa",
+      "properties": {
+        "jiwa.appPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to Jiwa.exe, or to the jiwa folder that contains package.json. Leave empty to search this workspace and the usual install locations."
+        }
+      }
+    }
+  }
+}

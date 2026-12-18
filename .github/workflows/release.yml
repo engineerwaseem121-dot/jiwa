@@ -27,7 +27,23 @@ jobs:
         run: |
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "Jiwa $TAG" \
-            --notes "Voice control in Hindi, English and Hinglish. Choose Jiwa-Windows-Setup.exe for Windows x64, Jiwa-Windows-Portable.zip for portable use, or Jiwa-Mac-AppleSilicon.dmg for Apple silicon. Windows builds are unsigned and Mac builds are not notarized. See the README for setup."
+            --notes "Voice control in Hindi, English and Hinglish. Free commands need no API key (Decide later, then label Hello or open downloads). Gemini Live is the recommended AI: paste a Google AI Studio key and keep Gemini 4 Live. Install vscode/jiwa-*.vsix in VS Code with Extensions: Install from VSIX. Choose Jiwa-Windows-Setup.exe for Windows x64, Jiwa-Windows-Portable.zip for portable use, or Jiwa-Mac-AppleSilicon.dmg for Apple silicon. Windows builds are unsigned and Mac builds are not notarized."
+
+  extension:
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Package the VS Code extension
+        working-directory: vscode
+        run: npx --yes @vscode/vsce package
+      - name: Upload the extension
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber vscode/*.vsix
 
   windows:
     needs: release

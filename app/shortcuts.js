@@ -76,5 +76,15 @@ function shortcut(text, platform) {
     };
   if (/^(?:take a |copy a )?screenshot$/.test(text))
     return { action: "copy_region", x: 0, y: 0, w: 1000, h: 1000 };
+  // Same desktop keys Skydive-style agents use, with no model and no API key.
+  if (text === "show desktop" || text === "show the desktop")
+    return press("meta+d");
+  if (text === "minimize" || text === "minimize window")
+    return press(platform === "darwin" ? "primary+m" : "meta+down");
+  if (
+    (text === "maximize" || text === "maximize window") &&
+    platform !== "darwin"
+  )
+    return press("meta+up");
 }
 module.exports = { shortcut };

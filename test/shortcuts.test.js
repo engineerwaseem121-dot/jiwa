@@ -323,6 +323,29 @@ test("type preserves spaces after the first separator, including at the end", ()
   assert.equal(local("type   "), undefined);
   assert.equal(local("label Hello!  ").text, "Hello!");
 });
+test("free desktop commands need no AI key", () => {
+  assert.deepEqual(local("Show the desktop.", "en", "win32"), {
+    action: "press",
+    text: "meta+d",
+  });
+  assert.deepEqual(local("minimize window", "en", "win32"), {
+    action: "press",
+    text: "meta+down",
+  });
+  assert.deepEqual(local("maximize", "en", "darwin"), undefined);
+  assert.deepEqual(local("minimize", "en", "darwin"), {
+    action: "press",
+    text: "primary+m",
+  });
+  assert.deepEqual(local("open code", "en", "win32"), {
+    action: "open",
+    text: "vscode",
+  });
+  assert.deepEqual(local("open downloads", "en", "win32"), {
+    action: "open",
+    text: "downloads",
+  });
+});
 test("exact shortcuts accept whitespace after sentence-final punctuation", () => {
   const commands = new LocalCommands();
   for (const [input, language, expected] of [

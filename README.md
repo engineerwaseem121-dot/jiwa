@@ -8,8 +8,8 @@
 
 Control your desktop in **Hindi, English or Hinglish**. Ask Jiwa to open an app, type a note or scroll through a page while you keep your hands free.
 
-[![Download for Windows](https://img.shields.io/badge/Download-Windows-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/AryaBandhu/jiwa/releases/latest/download/Jiwa-Windows-Setup.exe)
-[![Mac releases](https://img.shields.io/badge/Releases-Mac%20(Apple%20silicon)-111111?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/AryaBandhu/jiwa/releases/latest)
+[![Download for Windows](https://img.shields.io/badge/Download-Windows-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/engineerwaseem121-dot/jiwa/releases/latest/download/Jiwa-Windows-Setup.exe)
+[![Mac releases](https://img.shields.io/badge/Releases-Mac%20(Apple%20silicon)-111111?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/engineerwaseem121-dot/jiwa/releases/latest)
 
 <img src="media/hero.png" alt="Jiwa dashboard, floating bar and status cards" />
 
@@ -19,11 +19,11 @@ Control your desktop in **Hindi, English or Hinglish**. Ask Jiwa to open an app,
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| **Windows 10/11** (64-bit) | [Jiwa-Windows-Setup.exe](https://github.com/AryaBandhu/jiwa/releases/latest/download/Jiwa-Windows-Setup.exe) | Installer. Adds Jiwa to the Start menu. |
-| **Windows** (portable) | [Jiwa-Windows-Portable.zip](https://github.com/AryaBandhu/jiwa/releases/latest/download/Jiwa-Windows-Portable.zip) | Unzip anywhere and run `Jiwa.exe`. No install. |
-| **macOS** (Apple silicon M1–M4) | [Check Mac availability](https://github.com/AryaBandhu/jiwa/releases/latest) | Look for `Jiwa-Mac-AppleSilicon.dmg` under Assets. |
+| **Windows 10/11** (64-bit) | [Jiwa-Windows-Setup.exe](https://github.com/engineerwaseem121-dot/jiwa/releases/latest/download/Jiwa-Windows-Setup.exe) | Installer. Adds Jiwa to the Start menu. |
+| **Windows** (portable) | [Jiwa-Windows-Portable.zip](https://github.com/engineerwaseem121-dot/jiwa/releases/latest/download/Jiwa-Windows-Portable.zip) | Unzip anywhere and run `Jiwa.exe`. No install. |
+| **macOS** (Apple silicon M1–M4) | [Check Mac availability](https://github.com/engineerwaseem121-dot/jiwa/releases/latest) | Look for `Jiwa-Mac-AppleSilicon.dmg` under Assets. |
 
-All versions are on the [Releases page](https://github.com/AryaBandhu/jiwa/releases).
+All versions are on the [Releases page](https://github.com/engineerwaseem121-dot/jiwa/releases).
 
 ### First launch
 
@@ -66,7 +66,19 @@ npm start
 
 The key stays on this PC, encrypted by Windows. It is sent only to Google while a session is running.
 
-### 3. Talk to Jiwa
+### 3. Use it for free
+
+You do not need a paid plan. A Cursor subscription is not an API key for Jiwa.
+
+| Way | Wizard choice | What you get |
+| --- | --- | --- |
+| **Free commands** | **Decide later** | No key and no download. Press **Ctrl + Space** and type `label Hello`, `open downloads`, `open notepad`, `open code`, `show desktop`, `minimize window`, or `scroll down`. |
+| **Free on this PC** | **Keep it on this PC** | One 1.9 GB download. After that, screen help stays on the computer. |
+| **Gemini Live** | **Use an API key**, marked **Best: Gemini Live** | Paste a [Google AI Studio](https://aistudio.google.com/apikey) key. Leave the suggested model on **Gemini 4 Live**. Google's free plan may use what you send to improve its products. |
+
+From VS Code, install `vscode/jiwa-0.6.0.vsix` from the [release](https://github.com/engineerwaseem121-dot/jiwa/releases/latest) (**Extensions: Install from VSIX…**). Then run **Jiwa: Run a free command**. The command goes only to Jiwa on this PC.
+
+### 4. Talk to Jiwa
 
 1. Open **Voice**, choose **Start AI voice after wake**, and click **Enable "Hey Jiwa"**.
 2. Say *"Hey Jiwa"*, wait for the chime, then for example:

@@ -38,7 +38,7 @@ const {
   languageInstructions,
   whisperLanguage,
 } = require("./languages");
-const { LocalCommands, folders, programs, validate } = require("./commands");
+const { LocalCommands, folders, programs, validate, local } = require("./commands");
 const { windowsApps, openWindowsApp } = require("./windows-apps");
 const Live = require("./realtime");
 const { Gemini } = require("./gemini");
@@ -104,6 +104,7 @@ const {
 const { paste } = require("./paste");
 const { portalDisplay, portalSource } = require("./gnome");
 const { Login, LOGIN_FLAG } = require("./login");
+const { startBridge } = require("./bridge");
 const {
   pointerMode,
   movedDuringAction,
@@ -117,6 +118,7 @@ const tr = (text, values) =>
   translate(locale, text, values).replaceAll("Opensky", "Jiwa");
 const jiwa = require("./jiwa");
 let hub;
+let bridge;
 let visibility;
 const provider = () =>
   config.provider || availableKey(config, providerEnv) || "chatgpt";
@@ -2399,6 +2401,18 @@ else
     presence = new Presence({ state: presenceState, choose, open: show, tr });
     applyPresence();
     if (!waylandOnly) updates.schedule(config.automaticUpdates);
+    startBridge(app.getPath("userData"), async (command) => {
+      if (!local(command, config.language))
+        throw Error(
+          "That is not a free command. Try label Hello, open downloads, or show desktop.",
+        );
+      await run(command);
+      return "Done";
+    })
+      .then((opened) => {
+        bridge = opened;
+      })
+      .catch((error) => console.error(error));
     // macOS activates the app on its first launch. That must not reveal a
     // login start; a later Dock click still opens the bar.
     app.on("activate", (_, visible) => {
@@ -2447,5 +2461,7 @@ else
   });
 app.on("will-quit", () => {
   cleanup();
+  bridge?.close();
+  bridge = null;
   globalShortcut.unregisterAll();
 });
