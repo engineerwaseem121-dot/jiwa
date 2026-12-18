@@ -147,11 +147,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AryaBandhu/jiwa.git"
+    "url": "git+https://github.com/engineerwaseem121-dot/jiwa.git"
   },
-  "homepage": "https://github.com/AryaBandhu/jiwa",
+  "homepage": "https://github.com/engineerwaseem121-dot/jiwa",
   "bugs": {
-    "url": "https://github.com/AryaBandhu/jiwa/issues"
+    "url": "https://github.com/engineerwaseem121-dot/jiwa/issues"
   },
   "engines": {
     "node": ">=22.13.0"
